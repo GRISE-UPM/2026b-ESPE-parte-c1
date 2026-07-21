@@ -1,0 +1,91 @@
+User: 
+Por favor, implementa la clase `File` en Java siguiendo esta especificación:
+La clase `File` toma en el constructor `FileType type` y `Location location` e inicializa el `content` vacío.
+Debe tener los métodos:
+- `addProperty(char[] content)`: lanza `InvalidContentException` si es null o no tiene formato "clave=valor". Lanza `WrongFileTypeException` si el tipo es IMAGE. Añade el contenido a `this.content`.
+- `addImageBytes(char[] content)`: lanza `InvalidContentException` si es null. Lanza `WrongFileTypeException` si el tipo es PROPERTY. Lanza `WrongEncodingException` si algún carácter es mayor a 255. Añade el contenido.
+- `removeContent(int numberChars)`: elimina los últimos `numberChars` caracteres. Si es mayor al tamaño, vacía el contenido.
+
+LLM:
+¡Claro! Aquí tienes la implementación de la clase `File` que cumple con todos los requisitos de tu especificación:
+
+```java
+package es.upm.grise.file;
+
+import java.util.ArrayList;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class File {
+
+    private ArrayList<Character> content;
+    private FileType type;
+    private Location location;
+
+    public File(FileType type, Location location) {
+    	this.type = type;
+    	this.location = location;
+    	this.content = new ArrayList<Character>();
+    }
+
+    public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
+    	if (content == null) {
+    		throw new InvalidContentException();
+    	}
+    	if (this.type == FileType.IMAGE) {
+    		throw new WrongFileTypeException();
+    	}
+    	
+    	boolean hasEquals = false;
+    	for (char c : content) {
+    		if (c == '=') {
+    			hasEquals = true;
+    			break;
+    		}
+    	}
+    	if (!hasEquals) {
+    		throw new InvalidContentException();
+    	}
+    	
+    	for (char c : content) {
+    		this.content.add(c);
+    	}
+    }
+    
+    public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+    	if (content == null) {
+    		throw new InvalidContentException();
+    	}
+    	if (this.type == FileType.PROPERTY) {
+    		throw new WrongFileTypeException();
+    	}
+    	
+    	for (char c : content) {
+    		if (c > 255) {
+    			throw new WrongEncodingException();
+    		}
+    	}
+    	
+    	for (char c : content) {
+    		this.content.add(c);
+    	}
+    }			
+    
+    public void removeContent(int numberChars) {
+    	if (numberChars > this.content.size()) {
+    		this.content.clear();
+    	} else {
+    		for (int i = 0; i < numberChars; i++) {
+    			this.content.remove(this.content.size() - 1);
+    		}
+    	}
+    }
+    
+    public ArrayList<Character> getContent() { return content; }
+    public FileType getType() { return type; }
+    public Location getLocation() { return location; }
+}
+```
+He implementado la validación para asegurar que el `ArrayList<Character>` funcione según las restricciones pedidas.
