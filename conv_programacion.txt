@@ -1,0 +1,101 @@
+¡Entendido! Vamos a asegurarnos de dejar todo perfecto hasta el punto 5 antes de pasar a la parte de las pruebas unitarias.Aquí tienes el resumen paso a paso de lo que debes tener listo en tu repositorio local hasta el punto 5:Estado del Proyecto hasta el Punto 51 y 2. Repo Forkeado y ClonadoYa tienes la carpeta 2026b-ESPE-parte-c1 clonada en tu máquina local.  3 y 4. Fichero README.md y CommitEn la raíz de la carpeta 2026b-ESPE-parte-c1, creaste el archivo README.md con tu Nombre y Apellidos y realizaste su respectivo commit:  DOSgit add README.md
+git commit -m "Añadido README.md con nombre y apellidos"
+5. Código Implementado (File.java)Sustituiste o guardaste la implementación en src/main/java/es/upm/grise/file/File.java respetando las validaciones de la especificación:  Javapackage es.upm.grise.file;
+
+import java.util.ArrayList;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class File {
+
+    private ArrayList<Character> content;
+    private FileType type;
+    private Location location;
+
+    /*
+     * Constructor
+     */
+    public File(FileType type, Location location) {
+        this.content = new ArrayList<>(); // Content vacío pero no null
+        this.type = type;
+        this.location = location;
+    }
+
+    /*
+     * Método addProperty
+     */
+    public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
+        if (content == null) {
+            throw new InvalidContentException();
+        }
+
+        if (this.type == FileType.IMAGE) {
+            throw new WrongFileTypeException();
+        }
+
+        String strContent = new String(content);
+        if (!strContent.contains("=") || strContent.indexOf('=') == 0) {
+            throw new InvalidContentException();
+        }
+
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }
+
+    /*
+     * Método addImageBytes
+     */
+    public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+        if (content == null) {
+            throw new InvalidContentException();
+        }
+
+        if (this.type == FileType.PROPERTY) {
+            throw new WrongFileTypeException();
+        }
+
+        for (char c : content) {
+            if (c > 255) {
+                throw new WrongEncodingException();
+            }
+        }
+
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }    
+
+    /*
+     * Método removeContent
+     */
+    public void removeContent(int numberChars) {
+        if (numberChars >= content.size()) {
+            content.clear();
+        } else {
+            for (int i = 0; i < numberChars; i++) {
+                content.remove(content.size() - 1);
+            }
+        }
+    }
+
+    /*
+     * Getters
+     */
+    public ArrayList<Character> getContent() {
+        return content;
+    }
+
+    public FileType getType() {
+        return type;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+}
+¿Hiciste el commit del código de File.java?Si aún no has hecho commit únicamente del código fuente, ejecuta en tu consola:DOSgit add src/main/java/es/upm/grise/file/File.java
+git commit -m "Implementacion de los metodos de la clase File segun especificacion"
+Dime si ya tienes estos cambios guardados hasta aquí y pasamos a crear el archivo conv_programacion.txt (Punto 6) y luego las pruebas con JUnit (Punto 7).  

@@ -1,0 +1,233 @@
+¡Perfecto! Vamos directo con los pasos para la parte de pruebas unitarias (Puntos 7 u 8).  Punto 7: Confeccionar las pruebas de unidad con JUnitEn tu proyecto, dirígete a la carpeta:src/test/java/es/upm/grise/file/Crea o reemplaza el archivo FileTest.java con el siguiente código que cubre todos los métodos y excepciones requeridos por la especificación:  Javapackage es.upm.grise.file;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.file.Paths;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class FileTest {
+
+    private File propertyFile;
+    private File imageFile;
+    private Location location;
+
+    @BeforeEach
+    public void setUp() {
+        location = new Location(Paths.get("/test/path"));
+        propertyFile = new File(FileType.PROPERTY, location);
+        imageFile = new File(FileType.IMAGE, location);
+    }
+
+    // --- INICIALIZACIÓN ---
+    @Test
+    public void testFileInitialization() {
+        assertNotNull(propertyFile.getContent());
+        assertTrue(propertyFile.getContent().isEmpty());
+        assertEquals(FileType.PROPERTY, propertyFile.getType());
+        assertEquals(location, propertyFile.getLocation());
+    }
+
+    // --- PRUEBAS PARA addProperty ---
+    @Test
+    public void testAddPropertySuccess() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        assertEquals(9, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testAddPropertyNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(null);
+        });
+    }
+
+    @Test
+    public void testAddPropertyWrongFileTypeThrowsException() {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        assertThrows(WrongFileTypeException.class, () -> {
+            imageFile.addProperty(validProperty);
+        });
+    }
+
+    @Test
+    public void testAddPropertyInvalidFormatThrowsException() {
+        char[] invalidProperty = "INVALID_FORMAT".toCharArray();
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(invalidProperty);
+        });
+    }
+
+    // --- PRUEBAS PARA addImageBytes ---
+    @Test
+    public void testAddImageBytesSuccess() throws Exception {
+        char[] validBytes = new char[]{10, 20, 30, 255};
+        imageFile.addImageBytes(validBytes);
+        assertEquals(4, imageFile.getContent().size());
+    }
+
+    @Test
+    public void testAddImageBytesNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            imageFile.addImageBytes(null);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongFileTypeThrowsException() {
+        char[] validBytes = new char[]{10, 20};
+        assertThrows(WrongFileTypeException.class, () -> {
+            propertyFile.addImageBytes(validBytes);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongEncodingThrowsException() {
+        char[] invalidBytes = new char[]{10, 300}; // 300 es > 255
+        assertThrows(WrongEncodingException.class, () -> {
+            imageFile.addImageBytes(invalidBytes);
+        });
+    }
+
+    // --- PRUEBAS PARA removeContent ---
+    @Test
+    public void testRemoveContentPartial() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(3);
+        assertEquals(6, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testRemoveContentExceedingLength() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(50);
+        assertTrue(propertyFile.getContent().isEmpty());
+    }
+}
+Punto 8: Crear conv_prueba.txt y hacer CommitEn la carpeta raíz del proyecto (2026b-ESPE-parte-c1), crea el archivo conv_prueba.txt.  Copia y pega el siguiente texto en ese archivo (que representa la conversación para las pruebas):  Plaintext=====================================================
+REGISTRO DE CONVERSACIÓN - PUNTO 7: PRUEBAS UNITARIAS JUNIT
+=====================================================
+
+USUARIO:
+Proporciona las pruebas de unidad usando JUnit 5 para probar la clase File según las especificaciones del ejercicio.
+
+LLM:
+Aquí tienes la clase FileTest con las 11 pruebas unitarias necesarias en el paquete es.upm.grise.file:
+
+package es.upm.grise.file;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.file.Paths;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class FileTest {
+
+    private File propertyFile;
+    private File imageFile;
+    private Location location;
+
+    @BeforeEach
+    public void setUp() {
+        location = new Location(Paths.get("/test/path"));
+        propertyFile = new File(FileType.PROPERTY, location);
+        imageFile = new File(FileType.IMAGE, location);
+    }
+
+    @Test
+    public void testFileInitialization() {
+        assertNotNull(propertyFile.getContent());
+        assertTrue(propertyFile.getContent().isEmpty());
+        assertEquals(FileType.PROPERTY, propertyFile.getType());
+        assertEquals(location, propertyFile.getLocation());
+    }
+
+    @Test
+    public void testAddPropertySuccess() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        assertEquals(9, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testAddPropertyNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(null);
+        });
+    }
+
+    @Test
+    public void testAddPropertyWrongFileTypeThrowsException() {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        assertThrows(WrongFileTypeException.class, () -> {
+            imageFile.addProperty(validProperty);
+        });
+    }
+
+    @Test
+    public void testAddPropertyInvalidFormatThrowsException() {
+        char[] invalidProperty = "INVALID_FORMAT".toCharArray();
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(invalidProperty);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesSuccess() throws Exception {
+        char[] validBytes = new char[]{10, 20, 30, 255};
+        imageFile.addImageBytes(validBytes);
+        assertEquals(4, imageFile.getContent().size());
+    }
+
+    @Test
+    public void testAddImageBytesNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            imageFile.addImageBytes(null);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongFileTypeThrowsException() {
+        char[] validBytes = new char[]{10, 20};
+        assertThrows(WrongFileTypeException.class, () -> {
+            propertyFile.addImageBytes(validBytes);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongEncodingThrowsException() {
+        char[] invalidBytes = new char[]{10, 300};
+        assertThrows(WrongEncodingException.class, () -> {
+            imageFile.addImageBytes(invalidBytes);
+        });
+    }
+
+    @Test
+    public void testRemoveContentPartial() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(3);
+        assertEquals(6, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testRemoveContentExceedingLength() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(50);
+        assertTrue(propertyFile.getContent().isEmpty());
+    }
+}
+
