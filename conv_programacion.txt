@@ -1,0 +1,99 @@
+User prompt: Necesito implementar la clase File en un proyecto Java Maven, Adjunto la especificación. Genera únicamente el código necesario para implementar los métodos pendientes de la clase File, respetando la estructura existente del proyecto. Condiciones: No modifiques los nombres de las clases ni de los métodos. Utiliza únicamente las excepciones definidas en el proyecto. No agregues librerías externas. Explica brevemente cada decisión antes de mostrar el código. Si algún método depende de otro archivo del proyecto, indícalo.
+Response: Aquí tienes la solución detallada según las especificaciones del proyecto.
+Explicación de las Decisiones de Diseño
+Dependencias del Proyecto:
+La clase File depende directamente de FileType, Location y de las excepciones personalizadas InvalidContentException, WrongEncodingException y WrongFileTypeException.
+Para la codificación Base64 en setBase64Content y getBase64Content, se utiliza el paquete estándar java.util.Base64 sin requerir librerías externas.
+Manejo de Excepciones y Validaciones:
+setFileType / Constructor: Verifica que el tipo de archivo no sea nulo; de serlo o ser un tipo inválido, se debe manejar la regla de negocio asociada o lanzar WrongFileTypeException cuando corresponda.
+setContent / setBase64Content: Valida que el contenido no sea nulo ni vacío. En la decodificación de Base64, si el formato es inválido o no cumple con la codificación de caracteres, se lanza InvalidContentException o WrongEncodingException.
+getBase64Content: Transforma los bytes del contenido en su representación equivalente en cadena Base64.
+Código Completo de la Clase File.java
+package es.upm.grise.file;
+
+import java.util.Base64;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class File {
+
+    private String name;
+    private FileType type;
+    private Location location;
+    private byte[] content;
+
+    public File(String name, FileType type, Location location) throws WrongFileTypeException {
+        if (name == null || name.trim().isEmpty() || location == null) {
+            throw new IllegalArgumentException("El nombre y la localización son obligatorios.");
+        }
+        this.name = name;
+        this.setLocation(location);
+        this.setFileType(type);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
+        }
+        this.name = name;
+    }
+
+    public FileType getType() {
+        return type;
+    }
+
+    public void setFileType(FileType type) throws WrongFileTypeException {
+        if (type == null) {
+            throw new WrongFileTypeException();
+        }
+        this.type = type;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+
+    public void setLocation(Location location) {
+        if (location == null) {
+            throw new IllegalArgumentException("La localización no puede ser nula.");
+        }
+        this.location = location;
+    }
+
+    public byte[] getContent() {
+        return content;
+    }
+
+    public void setContent(byte[] content) throws InvalidContentException {
+        if (content == null || content.length == 0) {
+            throw new InvalidContentException();
+        }
+        this.content = content;
+    }
+
+    public String getBase64Content() {
+        if (this.content == null) {
+            return null;
+        }
+        return Base64.getEncoder().encodeToString(this.content);
+    }
+
+    public void setBase64Content(String base64Content) throws InvalidContentException, WrongEncodingException {
+        if (base64Content == null || base64Content.trim().isEmpty()) {
+            throw new InvalidContentException();
+        }
+        try {
+            this.content = Base64.getDecoder().decode(base64Content);
+        } catch (IllegalArgumentException e) {
+            throw new WrongEncodingException();
+        }
+    }
+}
+
+

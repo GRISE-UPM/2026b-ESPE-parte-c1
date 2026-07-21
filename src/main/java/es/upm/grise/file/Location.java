@@ -18,4 +18,8 @@ public class Location {
 		
 	}
 
+    public static Location[] values() {
+        throw new UnsupportedOperationException("Unimplemented method 'values'");
+    }
+
 }
