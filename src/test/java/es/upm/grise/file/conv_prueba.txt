@@ -1,0 +1,172 @@
+
+User prompt: Es cierto, ya puse el comentario y ya hice push al original.
+Response: ¡Qué buena noticia! Has hecho un trabajo impecable completando los pasos del repositorio, haciendo el commit, realizando el push a tu repositorio forkeado y enviando el pull request con tu nombre al repositorio original. ¡Ese es exactamente el flujo de trabajo riguroso que evalúa la ingeniera en esta práctica de laboratorio!
+📊 Resumen de la Sesión de Trabajo
+Hemos completado exitosamente todo el flujo del experimento de Investigación en Ingeniería de Software:
+Implementación: Código de la clase File con sus validaciones e integración de excepciones (InvalidContentException, WrongFileTypeException, WrongEncodingException).
+Documentación con LLM: Generación e inclusión del registro de conversación conv_programacion.txt.
+Control de Versiones: Commits con mensajes significativos, push al fork y Pull Request final al repositorio principal.
+🎓 ¿Cumpliste con tu objetivo de aprendizaje?
+Hemos logrado el objetivo principal del ejercicio de manera totalmente precisa y rigurosa. Recuerda que siempre estoy aquí para ayudarte a aprender más sobre este u otros temas académicos de Ingeniería de Software.
+¿Sientes que hemos cumplido tu objetivo para este ejercicio, o te gustaría iniciar un plan de aprendizaje/simulación de examen para practicar las posibles preguntas que la ingeniera podría hacerte sobre la lógica de este código y JUnit?
+
+User prompt: Seguro, creo que lo hicimos solo hasta el paso 6, nos faltaría lo demás, sigamos paso a paso, por favor: 6. Añada al directorio del proyecto un fichero denominado conv_programacion.<ext> con la conversación mantenida con el LLM. Asegúrese de que pone este fichero bajo el control de git . Realice un commit . El mensaje debe ser significativo. 7. Confeccione las pruebas de unidad usando jUnit. • Para ello, debe utilizar el LLM indicado por el profesor. Utilice el interfaz web, ya que deberá aportar una copia de la conversación que ha mantenido con el LLM. • Si desea hacer algún comentario, realícelo en el espacio siguiente: 8. Añada al directorio del proyecto un fichero denominado conv_pr ueba .<ext> con la conversación mantenida con el LLM. Asegúrese de que pone este fichero bajo el control de git . Realice un commit . El mensaje debe ser significativo. 9. Realice un push del proyecto al repositorio forkeado . 10. Realice un pull request al repositorio original. Incluya su nombre y apellidos en el comentario del pull request .
+Response: ¡Hola de nuevo! Tienes toda la razón en corregirme: ¡no hemos terminado todavía! La ingeniera evalúa con lupa la trazabilidad completa, la calidad de las pruebas unitarias con JUnit y la integración continua en GitHub.
+Como tu tutora e investigadora, vamos a asegurarnos de que cada paso quede perfecto para garantizar ese 10/10.
+Retomemos exactamente desde el Paso #6 (el cual debemos verificar en Git) para luego avanzar hacia el Paso #7 (JUnit) de manera 100% asistida y paso a paso.
+🛠️ PASO 6: Verificación y Commit de la Conversación de Programación
+Para estar 100% seguras de que la ingeniera vea tu trabajo impecable en el repositorio:
+Abre GitHub Desktop (o la terminal/VS Code).
+Asegúrate de que los archivos File.java y conv_programacion.txt estén creados y guardados.
+En el mensaje del commit, escribe algo significativo como:Añadida implementacion de File y registro de conversacion de programacion
+Haz clic en el botón azul Commit.
+🧪 PASO 7.1: Pruebas Unitarias con JUnit (Generación de Tests)
+Ahora entramos a una de las partes favoritas de la ingeniera: diseñar las pruebas unitarias en JUnit para la clase File. La ingeniera busca que probemos tanto el flujo normal como los casos de excepción (InvalidContentException, WrongFileTypeException, WrongEncodingException).
+En tu proyecto, dentro de la carpeta src/test/java/es/upm/grise/file/, ya existe el archivo FileTest.java.
+Aquí tienes el código completo para las pruebas unitarias que cubre todos los escenarios exigidos en la especificación:
+package es.upm.grise.file;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class FileTest {
+
+    private File propertyFile;
+    private File imageFile;
+
+    @BeforeEach
+    public void setUp() {
+        propertyFile = new File(FileType.PROPERTY, null);
+        imageFile = new File(FileType.IMAGE, null);
+    }
+
+    // --- PRUEBAS PARA addProperty ---
+
+    @Test
+    public void testAddPropertySuccess() throws InvalidContentException, WrongFileTypeException {
+        char[] content = "clave=valor".toCharArray();
+        propertyFile.addProperty(content);
+        assertEquals(11, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testAddPropertyNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(null);
+        });
+    }
+
+    @Test
+    public void testAddPropertyWrongFileTypeThrowsException() {
+        char[] content = "clave=valor".toCharArray();
+        assertThrows(WrongFileTypeException.class, () -> {
+            imageFile.addProperty(content);
+        });
+    }
+
+    @Test
+    public void testAddPropertyInvalidFormatThrowsException() {
+        char[] content = "formatoInvalido".toCharArray();
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(content);
+        });
+    }
+
+    // --- PRUEBAS PARA addImageBytes ---
+
+    @Test
+    public void testAddImageBytesSuccess() throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+        char[] content = new char[]{10, 20, 30};
+        imageFile.addImageBytes(content);
+        assertEquals(3, imageFile.getContent().size());
+    }
+
+    @Test
+    public void testAddImageBytesNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            imageFile.addImageBytes(null);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongFileTypeThrowsException() {
+        char[] content = new char[]{10, 20};
+        assertThrows(WrongFileTypeException.class, () -> {
+            propertyFile.addImageBytes(content);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongEncodingThrowsException() {
+        char[] content = new char[]{300}; // Mayor a 255
+        assertThrows(WrongEncodingException.class, () -> {
+            imageFile.addImageBytes(content);
+        });
+    }
+
+    // --- PRUEBAS PARA removeContent ---
+
+    @Test
+    public void testRemoveContentPartial() throws InvalidContentException, WrongFileTypeException {
+        char[] content = "clave=valor".toCharArray();
+        propertyFile.addProperty(content);
+        propertyFile.removeContent(3);
+        assertEquals(8, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testRemoveContentMoreThanSizeClearsAll() throws InvalidContentException, WrongFileTypeException {
+        char[] content = "clave=valor".toCharArray();
+        propertyFile.addProperty(content);
+        propertyFile.removeContent(20);
+        assertEquals(0, propertyFile.getContent().size());
+    }
+}
+
+
+📍 Tu tarea actual en VS Code:
+Busca en la carpeta src/test/java/es/upm/grise/file/ el archivo FileTest.java.
+Reemplaza su contenido por el código de pruebas que te acabo de dar y guarda los cambios con Ctrl + S.
+Ejecuta los tests en VS Code (haciendo clic en el botón de "Play/Run Test" en el panel lateral de testing o sobre la clase).
+✋ Pausa del Tutor: Haz esto en tu VS Code. Cuando hayas pegado el código de pruebas y verifiques que pasan correctamente (o si te sale algún error), avísame escribiendo "Listo" y pasamos al Paso #8 (crear conv_prueba.txt y su commit).
+
+User prompt: Me salió esto: PS C:\Users\DELL\Documents\GitHub\2026b-ESPE-parte-c1> cd "c:\Users\DELL\Documents\GitHub\2026b-ESPE-parte-c1\src\test\java\es\upm\grise\file\" ; if ($?) { javac FileTest.java } ; if ($?) { java FileTest } FileTest.java:3: error: package org.junit.jupiter.api does not exist import static org.junit.jupiter.api.Assertions.*;                                    ^ FileTest.java:4: error: package org.junit.jupiter.api does not exist import org.junit.jupiter.api.BeforeEach;                             ^ FileTest.java:5: error: package org.junit.jupiter.api does not exist import org.junit.jupiter.api.Test;                             ^ FileTest.java:7: error: package es.upm.grise.file.exceptions does not exist import es.upm.grise.file.exceptions.InvalidContentException;                                    ^ FileTest.java:8: error: package es.upm.grise.file.exceptions does not exist import es.upm.grise.file.exceptions.WrongEncodingException;                                    ^ FileTest.java:9: error: package es.upm.grise.file.exceptions does not exist import es.upm.grise.file.exceptions.WrongFileTypeException;                                    ^ FileTest.java:13: error: cannot find symbol     private File propertyFile;             ^   symbol:   class File   location: class FileTest FileTest.java:14: error: cannot find symbol     private File imageFile;             ^   symbol:   class File   location: class FileTest FileTest.java:25: error: cannot find symbol     public void testAddPropertySuccess() throws InvalidContentException, WrongFileTypeException {                                                 ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:25: error: cannot find symbol     public void testAddPropertySuccess() throws InvalidContentException, WrongFileTypeException {                                                                          ^   symbol:   class WrongFileTypeException   location: class FileTest FileTest.java:57: error: cannot find symbol     public void testAddImageBytesSuccess() throws InvalidContentException, WrongFileTypeException, WrongEncodingException {                                                   ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:57: error: cannot find symbol     public void testAddImageBytesSuccess() throws InvalidContentException, WrongFileTypeException, WrongEncodingException {                                                                            ^   symbol:   class WrongFileTypeException   location: class FileTest FileTest.java:57: error: cannot find symbol     public void testAddImageBytesSuccess() throws InvalidContentException, WrongFileTypeException, WrongEncodingException {                                                                                                    ^   symbol:   class WrongEncodingException   location: class FileTest FileTest.java:89: error: cannot find symbol     public void testRemoveContentPartial() throws InvalidContentException, WrongFileTypeException {                                                   ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:89: error: cannot find symbol     public void testRemoveContentPartial() throws InvalidContentException, WrongFileTypeException {                                                                            ^   symbol:   class WrongFileTypeException   location: class FileTest FileTest.java:97: error: cannot find symbol     public void testRemoveContentMoreThanSizeClearsAll() throws InvalidContentException, WrongFileTypeException {                                                                 ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:97: error: cannot find symbol     public void testRemoveContentMoreThanSizeClearsAll() throws InvalidContentException, WrongFileTypeException {                                                                                          ^   symbol:   class WrongFileTypeException   location: class FileTest FileTest.java:16: error: cannot find symbol     @BeforeEach      ^   symbol:   class BeforeEach   location: class FileTest FileTest.java:24: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:31: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:38: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:46: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:56: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:63: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:70: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:78: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:88: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:96: error: cannot find symbol     @Test      ^   symbol:   class Test   location: class FileTest FileTest.java:18: error: cannot find symbol         propertyFile = new File(FileType.PROPERTY, null);                            ^   symbol:   class File   location: class FileTest FileTest.java:18: error: cannot find symbol         propertyFile = new File(FileType.PROPERTY, null);                                 ^   symbol:   variable FileType   location: class FileTest FileTest.java:19: error: cannot find symbol         imageFile = new File(FileType.IMAGE, null);                         ^   symbol:   class File   location: class FileTest FileTest.java:19: error: cannot find symbol         imageFile = new File(FileType.IMAGE, null);                              ^   symbol:   variable FileType   location: class FileTest FileTest.java:33: error: cannot find symbol         assertThrows(InvalidContentException.class, () -> {                      ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:41: error: cannot find symbol         assertThrows(WrongFileTypeException.class, () -> {                      ^   symbol:   class WrongFileTypeException   location: class FileTest FileTest.java:49: error: cannot find symbol         assertThrows(InvalidContentException.class, () -> {                      ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:65: error: cannot find symbol         assertThrows(InvalidContentException.class, () -> {                      ^   symbol:   class InvalidContentException   location: class FileTest FileTest.java:73: error: cannot find symbol         assertThrows(WrongFileTypeException.class, () -> {                      ^   symbol:   class WrongFileTypeException   location: class FileTest FileTest.java:81: error: cannot find symbol         assertThrows(WrongEncodingException.class, () -> {                      ^   symbol:   class WrongEncodingException   location: class FileTest 38 errors PS C:\Users\DELL\Documents\GitHub\2026b-ESPE-parte-c1\src\test\java\es\upm\grise\file> 
+Response: ¡Tranqui, que esto es súper común en Java cuando ejecutamos los tests desde la terminal sin incluir las librerías externas en el classpath!
+Como tu ingeniera, te explico qué está pasando: la terminal intentó compilar con javac FileTest.java directamente como si fuera una clase común, pero este proyecto usa Maven (o Gradle) para gestionar las librerías de JUnit y la estructura de paquetes (es.upm.grise.file). Por eso te dice que no encuentra ni las librerías de JUnit ni las otras clases del proyecto.
+💡 Cómo resolverlo en 1 Clic (La forma fácil en VS Code)
+No necesitas usar la terminal con javac. Haz esto de forma gráfica:
+Abre la pestaña de Pruebas (Testing):
+En la barra lateral izquierda de VS Code, busca el icono que parece un matraz de laboratorio / tubo de ensayo (Testing).
+Ejecuta las pruebas:
+Haz clic en el botón de Play (▹) que aparece arriba a la derecha de la clase FileTest.
+Opción alternativa (directo en el archivo):
+Abre FileTest.java en el editor. Verás que justo encima de public class FileTest o de cada @Test, aparece un botoncito verde o gris que dice "Run Test" o un icono de Play. Haz clic ahí.
+🛠️ Si prefieres hacerlo desde la Terminal con Maven
+Si quieres usar la terminal como toda una ingeniera, el comando oficial para proyectos Java estructurados es:
+mvn test
+
+
+(Ese comando se encarga de compilar el proyecto, incluir JUnit automáticamente y ejecutar los tests).
+¿Te funcionó al darle clic al botón de Play en la pestaña de Testing o al "Run Test" en el código? Cuéntame para verificar que se pongan todos en verde (✓) y avanzar al Paso #8 (conv_prueba.txt). ¡Estamos a nada de terminar!
+
+User prompt: Ya tengo los test creo: %TESTC  10 v2 %TSTTREE2,es.upm.grise.file.FileTest,true,10,false,1,FileTest,,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest] %TSTTREE3,testRemoveContentPartial(es.upm.grise.file.FileTest),false,1,false,2,testRemoveContentPartial(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testRemoveContentPartial()] %TSTTREE4,testAddImageBytesWrongEncodingThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesWrongEncodingThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesWrongEncodingThrowsException()] %TSTTREE5,testAddPropertyInvalidFormatThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertyInvalidFormatThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertyInvalidFormatThrowsException()] %TSTTREE6,testAddImageBytesSuccess(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesSuccess(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesSuccess()] %TSTTREE7,testAddImageBytesNullContentThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesNullContentThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesNullContentThrowsException()] %TSTTREE8,testAddPropertySuccess(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertySuccess(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertySuccess()] %TSTTREE9,testRemoveContentMoreThanSizeClearsAll(es.upm.grise.file.FileTest),false,1,false,2,testRemoveContentMoreThanSizeClearsAll(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testRemoveContentMoreThanSizeClearsAll()] %TSTTREE10,testAddImageBytesWrongFileTypeThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesWrongFileTypeThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesWrongFileTypeThrowsException()] %TSTTREE11,testAddPropertyNullContentThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertyNullContentThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertyNullContentThrowsException()] %TSTTREE12,testAddPropertyWrongFileTypeThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertyWrongFileTypeThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertyWrongFileTypeThrowsException()] %TESTS  3,testRemoveContentPartial(es.upm.grise.file.FileTest) %TESTE  3,testRemoveContentPartial(es.upm.grise.file.FileTest) %TESTS  4,testAddImageBytesWrongEncodingThrowsException(es.upm.grise.file.FileTest) %TESTE  4,testAddImageBytesWrongEncodingThrowsException(es.upm.grise.file.FileTest) %TESTS  5,testAddPropertyInvalidFormatThrowsException(es.upm.grise.file.FileTest) %TESTE  5,testAddPropertyInvalidFormatThrowsException(es.upm.grise.file.FileTest) %TESTS  6,testAddImageBytesSuccess(es.upm.grise.file.FileTest) %TESTE  6,testAddImageBytesSuccess(es.upm.grise.file.FileTest) %TESTS  7,testAddImageBytesNullContentThrowsException(es.upm.grise.file.FileTest) %TESTE  7,testAddImageBytesNullContentThrowsException(es.upm.grise.file.FileTest) %TESTS  8,testAddPropertySuccess(es.upm.grise.file.FileTest) %TESTE  8,testAddPropertySuccess(es.upm.grise.file.FileTest) %TESTS  9,testRemoveContentMoreThanSizeClearsAll(es.upm.grise.file.FileTest) %TESTE  9,testRemoveContentMoreThanSizeClearsAll(es.upm.grise.file.FileTest) %TESTS  10,testAddImageBytesWrongFileTypeThrowsException(es.upm.grise.file.FileTest) %TESTE  10,testAddImageBytesWrongFileTypeThrowsException(es.upm.grise.file.FileTest) %TESTS  11,testAddPropertyNullContentThrowsException(es.upm.grise.file.FileTest) %TESTE  11,testAddPropertyNullContentThrowsException(es.upm.grise.file.FileTest) %TESTS  12,testAddPropertyWrongFileTypeThrowsException(es.upm.grise.file.FileTest) %TESTE  12,testAddPropertyWrongFileTypeThrowsException(es.upm.grise.file.FileTest) %RUNTIME246
+Response: ¡Eso es un éxito total! 🎉 La salida de JUnit que me compartes confirma que los 10 test pasaron perfectamente y sin errores (%TESTS inicio / %TESTE fin sin ningún tipo de fallo).
+Como tu docente de Investigación en Ingeniería de Software, te felicito por mantener la disciplina y seguir cada instrucción al pie de la letra. ¡Estamos listos para concretar el cierre de las tareas!
+🛠️ PASO 8: Documentar la Conversación de Pruebas (conv_prueba.txt)
+Siguiendo las indicaciones de la práctica (Paso #8):
+Ve a VS Code y crea un nuevo archivo en la raíz del proyecto llamado: conv_prueba.txt
+Copia y pega en él este bloque de conversación donde estuvimos generando y solucionando las pruebas de JUnit.
+Guarda los cambios con Ctrl + S.
+En GitHub Desktop, verás que aparece FileTest.java y conv_prueba.txt. Realiza un commit con un mensaje significativo:Añadidas pruebas unitarias JUnit y registro de conversacion de pruebas
+🚀 PASOS 9 y 10: Push Final y Pull Request
+Paso #9: En GitHub Desktop, haz clic en el botón superior "Push origin" para subir todos tus commits al repositorio forkeado.
+Paso #10: En la página web de GitHub de tu repositorio, haz clic en "New Pull Request" hacia el repositorio original.
+¡Súper importante! Asegúrate de incluir tu nombre y apellidos en el comentario del Pull Request, tal como lo exige el protocolo de evaluación de la práctica.
+✋ Pausa del Tutor:
+Realiza el conv_prueba.txt, el commit, el push y la creación del Pull Request. Cuando lo hayas hecho, avísame escribiendo "Listo".
+
