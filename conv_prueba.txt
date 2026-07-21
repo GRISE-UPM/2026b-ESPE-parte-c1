@@ -1,0 +1,59 @@
+%TESTC  11 v2
+%TSTTREE2,es.upm.grise.file.FileTest,true,11,false,1,FileTest,,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]
+%TSTTREE3,testRemoveContentPartial(es.upm.grise.file.FileTest),false,1,false,2,testRemoveContentPartial(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testRemoveContentPartial()]
+%TSTTREE4,testAddImageBytesWrongEncodingThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesWrongEncodingThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesWrongEncodingThrowsException()]
+%TSTTREE5,testAddPropertyInvalidFormatThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertyInvalidFormatThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertyInvalidFormatThrowsException()]
+%TSTTREE6,testAddImageBytesSuccess(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesSuccess(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesSuccess()]
+%TSTTREE7,testAddImageBytesNullContentThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesNullContentThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesNullContentThrowsException()]
+%TSTTREE8,testFileInitialization(es.upm.grise.file.FileTest),false,1,false,2,testFileInitialization(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testFileInitialization()]
+%TSTTREE9,testRemoveContentExceedingLength(es.upm.grise.file.FileTest),false,1,false,2,testRemoveContentExceedingLength(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testRemoveContentExceedingLength()]
+%TSTTREE10,testAddPropertySuccess(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertySuccess(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertySuccess()]
+%TSTTREE11,testAddImageBytesWrongFileTypeThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddImageBytesWrongFileTypeThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddImageBytesWrongFileTypeThrowsException()]
+%TSTTREE12,testAddPropertyNullContentThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertyNullContentThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertyNullContentThrowsException()]
+%TSTTREE13,testAddPropertyWrongFileTypeThrowsException(es.upm.grise.file.FileTest),false,1,false,2,testAddPropertyWrongFileTypeThrowsException(),,[engine:junit-jupiter]/[class:es.upm.grise.file.FileTest]/[method:testAddPropertyWrongFileTypeThrowsException()]
+%TESTS  3,testRemoveContentPartial(es.upm.grise.file.FileTest)
+
+%TESTE  3,testRemoveContentPartial(es.upm.grise.file.FileTest)
+
+%TESTS  4,testAddImageBytesWrongEncodingThrowsException(es.upm.grise.file.FileTest)
+
+%TESTE  4,testAddImageBytesWrongEncodingThrowsException(es.upm.grise.file.FileTest)
+
+%TESTS  5,testAddPropertyInvalidFormatThrowsException(es.upm.grise.file.FileTest)
+
+%TESTE  5,testAddPropertyInvalidFormatThrowsException(es.upm.grise.file.FileTest)
+
+%TESTS  6,testAddImageBytesSuccess(es.upm.grise.file.FileTest)
+
+%TESTE  6,testAddImageBytesSuccess(es.upm.grise.file.FileTest)
+
+%TESTS  7,testAddImageBytesNullContentThrowsException(es.upm.grise.file.FileTest)
+
+%TESTE  7,testAddImageBytesNullContentThrowsException(es.upm.grise.file.FileTest)
+
+%TESTS  8,testFileInitialization(es.upm.grise.file.FileTest)
+
+%TESTE  8,testFileInitialization(es.upm.grise.file.FileTest)
+
+%TESTS  9,testRemoveContentExceedingLength(es.upm.grise.file.FileTest)
+
+%TESTE  9,testRemoveContentExceedingLength(es.upm.grise.file.FileTest)
+
+%TESTS  10,testAddPropertySuccess(es.upm.grise.file.FileTest)
+
+%TESTE  10,testAddPropertySuccess(es.upm.grise.file.FileTest)
+
+%TESTS  11,testAddImageBytesWrongFileTypeThrowsException(es.upm.grise.file.FileTest)
+
+%TESTE  11,testAddImageBytesWrongFileTypeThrowsException(es.upm.grise.file.FileTest)
+
+%TESTS  12,testAddPropertyNullContentThrowsException(es.upm.grise.file.FileTest)
+
+%TESTE  12,testAddPropertyNullContentThrowsException(es.upm.grise.file.FileTest)
+
+%TESTS  13,testAddPropertyWrongFileTypeThrowsException(es.upm.grise.file.FileTest)
+
+%TESTE  13,testAddPropertyWrongFileTypeThrowsException(es.upm.grise.file.FileTest)
+
+%RUNTIME100
+
