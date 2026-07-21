@@ -1,0 +1,1100 @@
+
+Conversación con Gemini
+el primer documento tengo hasta la parte de clonar el segundo es la parte del proyecto ayúdame con los pasos a seguir
+
+¡Genial! Como ya realizaste el fork y el clone de tu repositorio, aquí tienes la guía clara y estructurada paso a paso para completar el resto del ejercicio utilizando las especificaciones de la clase File.  
+PDF
++ 1
+
+Paso 1: Crear el fichero README.md (Instrucción 3 y 4 del primer documento)
+En la raíz de tu proyecto clonado, crea un archivo llamado README.md.  
+PDF
+
+Escribe dentro tu Nombre y Apellidos.  
+PDF
+
+Abre tu terminal en la carpeta del proyecto y ejecuta el commit:  
+PDF
+
+Bash
+git add README.md
+git commit -m "Añadido README.md con nombre y apellidos"
+Paso 2: Implementación del Código con un LLM (Instrucción 5 del primer documento)
+Abre la interfaz web del LLM indicado por tu profesor y mantén esta conversación abierta, ya que tendrás que exportar/guardar la charla.  
+PDF
++ 1
+
+Pídele al LLM que implemente la lógica según las especificaciones de las páginas 1, 2 y 3:  
+PDF
+
+Clase FileType (enum): Con los valores PROPERTY e IMAGE.  
+PDF
+
+Constructor File:
+
+Inicializa content como ArrayList<Character> vacío.  
+PDF
+
+Asigna el type (FileType) y location (Location) proporcionados.  
+PDF
+
+Método addProperty(char[] content):
+
+Lanza InvalidContentException si content es null o si no sigue el formato clave=valor.  
+PDF
+
+Lanza WrongFileTypeException si el type es IMAGE.  
+PDF
+
+Si es válido, añade el contenido a content.  
+PDF
+
+Método addImageBytes(char[] content):
+
+Lanza InvalidContentException si content es null.  
+PDF
+
+Lanza WrongFileTypeException si el type es PROPERTY.  
+PDF
+
+Lanza WrongEncodingException si algún carácter en content es mayor a 255.  
+PDF
+
+Si es válido, añade los caracteres a content.  
+PDF
+
+Método removeContent(int numberChars):
+
+Elimina los últimos numberChars del content.  
+PDF
+
+Si numberChars es mayor a la cantidad actual de caracteres, vacía content sin lanzar excepciones.  
+PDF
+
+Añade el código generado a tu proyecto de Java.
+
+Paso 3: Guardar la conversación de programación (Instrucción 6 del primer documento)
+Descarga o copia el historial de tu chat con el LLM usado en el Paso 2.  
+PDF
+
+Guárdalo en la raíz del proyecto con el nombre conv_programacion.<ext> (por ejemplo, conv_programacion.txt, conv_programacion.pdf o conv_programacion.html).  
+PDF
+
+Súbelo a Git haciendo commit:  
+PDF
+
+Bash
+git add conv_programacion.<ext>
+git commit -m "Añadido registro de conversación con LLM para la programación"
+Paso 4: Pruebas unitarias con JUnit y LLM (Instrucción 7 del primer documento)
+Abre un nuevo chat (o interfaz web) con el LLM indicado. Pídele que genere pruebas de unidad usando JUnit para la clase File:  
+PDF
++ 1
+
+Casos de éxito al inicializar File.  
+PDF
+
+Casos de éxito y excepciones (InvalidContentException, WrongFileTypeException) para addProperty.  
+PDF
+
+Casos de éxito y excepciones (InvalidContentException, WrongFileTypeException, WrongEncodingException) para addImageBytes.  
+PDF
+
+Casos de eliminación correcta y vaciado total sin excepción para removeContent.  
+PDF
+
+Añade las clases de prueba JUnit a tu proyecto.
+
+Paso 5: Guardar la conversación de pruebas (Instrucción 8 del primer documento)
+Guarda el historial de esta segunda conversación.  
+PDF
+
+Nombra el archivo como conv_prueba.<ext> en el directorio del proyecto.  
+PDF
+
+Haz commit en Git:  
+PDF
+
+Bash
+git add conv_prueba.<ext>
+git commit -m "Añadido registro de conversación con LLM para las pruebas JUnit"
+Paso 6: Subir cambios y crear Pull Request (Instrucciones 9 y 10 del primer documento)
+Realiza el Push de tus commits al repositorio que forkeaste:  
+PDF
+
+Bash
+git push origin main
+(Sustituye main por el nombre de tu rama si usas otra).
+
+Ve a GitHub a la página de tu repositorio forkeado y haz clic en Pull Request -> New Pull Request en dirección al repositorio original (GRISE-UPM/2026b-ESPE-parte-c1).  
+PDF
+
+En el título/comentario del Pull Request, incluye tu Nombre y Apellidos.  
+PDF
+
+Envía el Pull Request.  
+PDF
+
+El error fatal: not a git repository ocurre porque estás parado en la carpeta experimento, pero la carpeta del repositorio Git que clonaste está dentro de ella.
+
+Para solucionarlo, sigue estos pasos:
+
+Paso 1: Ver las carpetas disponibles
+Escribe en la consola:
+
+DOS
+dir
+Busca en la lista el nombre del repositorio que clonaste (probablemente se llama 2026b-ESPE-parte-c1).
+
+Paso 2: Entrar a la carpeta del repositorio
+Entra a esa carpeta ejecutando el comando cd seguido de su nombre:
+
+DOS
+cd 2026b-ESPE-parte-c1
+(Si la carpeta tiene otro nombre, reemplázalo ahí).
+
+Paso 3: Volver a intentar los comandos
+Una vez dentro del directorio correcto, vuelve a ejecutar el comando sin repetir la palabra git:
+
+DOS
+git add README.md
+git commit -m "Añadido README.md con nombre y apellidos"
+Nota: En tu segundo intento en la imagen escribiste git git add..., asegúrate de escribir la palabra git solo una vez.
+
+¡Excelente! Ya estás dentro de la carpeta correcta del repositorio (2026b-ESPE-parte-c1).
+
+El mensaje fatal: pathspec 'README.md' did not match any files significa simplemente que el archivo README.md aún no existe físicamente en esa carpeta para que Git lo pueda agregar.
+
+Para solucionarlo, tienes dos opciones:
+
+Opción A: Crearlo directamente desde la consola (Más rápido)
+Escribe este comando reemplazando con tu nombre y apellidos:
+
+DOS
+echo Tu Nombre Y Apellidos > README.md
+Una vez creado, vuelve a ejecutar:
+
+DOS
+git add README.md
+git commit -m "Añadido README.md con nombre y apellidos"
+Opción B: Crearlo manualmente en Windows
+Abre tu Explorador de archivos y ve a la ruta:
+C:\Users\User\Documents\experimento\2026b-ESPE-parte-c1
+
+Abre tu editor de texto (como Notepad o VS Code).
+
+Escribe tu Nombre y Apellidos dentro.
+
+Guarda el archivo dentro de esa carpeta con el nombre exacto: README.md (asegúrate de que la extensión sea .md y no .md.txt).
+
+Regresa a la consola y ejecuta:
+
+DOS
+git add README.md
+git commit -m "Añadido README.md con nombre y apellidos"
+Ese error ocurre porque te faltó poner la palabra echo al principio de la línea. Sin echo, la consola piensa que "Lizbeth" es un programa que intentas ejecutar.
+
+Escribe exactamente el comando agregando la palabra echo al inicio:
+
+DOS
+echo Lizbeth Pacha Chitimig > README.md
+Siguientes pasos:
+Guarda el cambio en Git:
+
+DOS
+git add README.md
+Haz el commit:
+
+DOS
+git commit -m "Añadido README.md con nombre y apellidos"
+ya esta que sigue
+
+¡Excelente! Ahora que ya tienes el README.md guardado en tu repositorio, siguen los Pasos 5 y 6: implementar el código mediante la IA y guardar la conversación.  
+PDF
+
+Paso 5: Generar el código del proyecto (según la especificación)
+Abre en tu navegador la interfaz web del LLM indicado por tu profesor (recuerda no cerrar ese chat porque debes guardar la conversación).  
+PDF
++ 1
+
+Puedes copiar y pegarle a ese LLM la siguiente petición ajustada a la especificación de tu ejercicio:  
+PDF
+
+Prompt para enviarle al LLM:
+*"Hola. Necesito implementar en Java la clase File y sus dependencias según estas especificaciones:
+
+Un enum FileType con valores PROPERTY e IMAGE.  
+PDF
+
+Excepciones personalizadas: InvalidContentException, WrongFileTypeException y WrongEncodingException.  
+PDF
+
+La clase File con atributos content (ArrayList<Character>), type (FileType) y location (Location).  
+PDF
+
+Constructor File(FileType type, Location location) que inicialice content vacío (pero no null).  
+PDF
+
+Métodos a implementar:
+
+void addProperty(char[] content): añade caracteres al contenido existente. Lanza InvalidContentException si content es null o si no tiene formato clave=valor. Lanza WrongFileTypeException si el tipo es IMAGE.  
+PDF
++ 2
+
+void addImageBytes(char[] content): añade caracteres al contenido existente. Lanza InvalidContentException si content es null. Lanza WrongFileTypeException si el tipo es PROPERTY. Lanza WrongEncodingException si algún carácter en el array es mayor a 255.  
+PDF
++ 3
+
+void removeContent(int numberChars): borra los últimos numberChars caracteres de content. Si numberChars es mayor que la cantidad de caracteres, vacía content sin lanzar excepción.
+Por favor, proporciona el código Java completo para estas clases."*  
+PDF
++ 1
+
+Copia el código que te devuelva en tu proyecto (en tu IDE o editor de texto).
+
+Paso 6: Guardar la conversación y hacer Commit
+Descarga o exporta la conversación que tuviste con el LLM en el paso anterior (puedes guardarla como .txt, .pdf, .html, etc.).  
+PDF
+
+Copia ese archivo dentro de la carpeta de tu proyecto (2026b-ESPE-parte-c1).  
+PDF
+
+Renómbralo como conv_programacion.txt (o con la extensión que hayas usado, por ejemplo conv_programacion.pdf).  
+PDF
+
+Vuelve a tu consola de comandos y ejecuta:  
+PDF
+
+DOS
+git add conv_programacion.<ext>
+git add .
+git commit -m "Implementacion del codigo y conversacion con LLM"
+(Reemplaza <ext> por la extensión de tu archivo, ej. txt o pdf).  
+PDF
+
+¡Avísame cuando hayas hecho el commit de esta parte para pasar al área de Pruebas Unitarias (JUnit)!
+
+tu eres la ia que voy a utilizar sigue con el paso 5
+
+¡Entendido! Asumo la función del LLM de programación para esta etapa. Aquí tienes la implementación completa en Java basada estrictamente en la especificación del documento.  
+PDF
+
+1. Implementación del Código Java
+FileType.java
+Java
+public enum FileType {
+    PROPERTY,
+    IMAGE
+}
+Excepciones Personalizadas
+Java
+public class InvalidContentException extends Exception {
+    public InvalidContentException(String message) {
+        super(message);
+    }
+}
+Java
+public class WrongFileTypeException extends Exception {
+    public WrongFileTypeException(String message) {
+        super(message);
+    }
+}
+Java
+public class WrongEncodingException extends Exception {
+    public WrongEncodingException(String message) {
+        super(message);
+    }
+}
+Location.java (Clase Auxiliar)
+Java
+import java.nio.file.Path;
+
+public class Location {
+    private Path location;
+
+    public Location(Path location) {
+        this.location = location;
+    }
+
+    public Path getLocation() {
+        return location;
+    }
+}
+File.java
+Java
+import java.util.ArrayList;
+
+public class File {
+    private ArrayList<Character> content;
+    private FileType type;
+    private Location location;
+
+    // Constructor: Inicialización
+    public File(FileType type, Location location) {
+        this.content = new ArrayList<>(); // Content vacío pero no null
+        this.type = type;
+        this.location = location;
+    }
+
+    // Método: addProperty
+    public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
+        if (content == null) {
+            throw new InvalidContentException("El contenido no puede ser null.");
+        }
+
+        if (this.type == FileType.IMAGE) {
+            throw new WrongFileTypeException("No se pueden añadir propiedades a un archivo de tipo IMAGE.");
+        }
+
+        String strContent = new String(content);
+        // Validación básica de formato clave=valor (debe contener un '=' con texto previo)
+        if (!strContent.contains("=") || strContent.indexOf('=') == 0) {
+            throw new InvalidContentException("El contenido no sigue el formato clave=valor.");
+        }
+
+        // Añadir caracteres al contenido existente
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }
+
+    // Método: addImageBytes
+    public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+        if (content == null) {
+            throw new InvalidContentException("El contenido no puede ser null.");
+        }
+
+        if (this.type == FileType.PROPERTY) {
+            throw new WrongFileTypeException("No se pueden añadir bytes de imagen a un archivo de tipo PROPERTY.");
+        }
+
+        for (char c : content) {
+            if (c > 255) {
+                throw new WrongEncodingException("Carácter con codificación inválida (mayor a 255).");
+            }
+        }
+
+        // Añadir caracteres al contenido existente
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }
+
+    // Método: removeContent
+    public void removeContent(int numberChars) {
+        if (numberChars >= content.size()) {
+            content.clear(); // Vacía el contenido sin lanzar excepciones
+        } else {
+            for (int i = 0; i < numberChars; i++) {
+                content.remove(content.size() - 1); // Elimina los últimos caracteres
+            }
+        }
+    }
+
+    // Getters auxiliares
+    public ArrayList<Character> getContent() {
+        return content;
+    }
+
+    public FileType getType() {
+        return type;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+}
+2. Instrucciones para cumplir con el Paso 6 en tu terminal
+Una vez agregadas estas clases a tu proyecto de Java, debes guardar esta conversación en el repositorio:  
+PDF
+
+Copia o exporta todo el texto de esta conversación y guárdalo en un archivo llamado conv_programacion.txt dentro de la carpeta 2026b-ESPE-parte-c1.  
+PDF
+
+En tu terminal ejecuta los comandos para guardarlo en Git:  
+PDF
+
+DOS
+git add conv_programacion.txt
+git add .
+git commit -m "Implementacion del codigo y conversacion con LLM para programacion"
+Dime en cuanto lo tengas en tu repositorio para continuar con las pruebas de unidad (JUnit).  
+PDF
+
+¡Súper! Veo que la estructura ya está lista dentro del proyecto de Maven (src/main/java...).
+
+Ahora debemos guardar la conversación de la parte de código en la raíz del proyecto (2026b-ESPE-parte-c1) y luego hacer las pruebas con JUnit.  
+PDF
+
+Paso 6: Crear el archivo de conversación y hacer Commit
+En la carpeta raíz 2026b-ESPE-parte-c1 (al mismo nivel donde está tu README.md y pom.xml), crea un archivo llamado:
+conv_programacion.txt (o .pdf / .md).  
+PDF
+
+Copia y pega en ese archivo la conversación completa que mantuvimos en el paso anterior (la petición del código y la solución dada).
+
+Abre tu terminal e ingresa los siguientes comandos:  
+PDF
+
+DOS
+git add conv_programacion.txt
+git add .
+git commit -m "Añadida conversacion con LLM sobre la programacion del codigo"
+Paso 7: Pruebas unitarias con JUnit (Instrucción 7 del primer documento)
+A continuación te presento las pruebas unitarias con JUnit 5 para probar la clase File:  
+PDF
+
+Crea un archivo llamado FileTest.java en la carpeta:
+src/test/java/es/upm/grise/... (en la carpeta test que se observa en tu captura).  
+PDF
+
+Java
+package es.upm.grise.c1;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.file.Paths;
+
+// Importa las excepciones según el paquete donde estén ubicadas
+// import es.upm.grise.c1.exceptions.*;
+
+public class FileTest {
+
+    private File propertyFile;
+    private File imageFile;
+    private Location location;
+
+    @BeforeEach
+    public void setUp() {
+        location = new Location(Paths.get("/test/path"));
+        propertyFile = new File(FileType.PROPERTY, location);
+        imageFile = new File(FileType.IMAGE, location);
+    }
+
+    // --- PRUEBAS PARA INICIALIZACIÓN ---
+    @Test
+    public void testFileInitialization() {
+        assertNotNull(propertyFile.getContent());
+        assertTrue(propertyFile.getContent().isEmpty());
+        assertEquals(FileType.PROPERTY, propertyFile.getType());
+        assertEquals(location, propertyFile.getLocation());
+    }
+
+    // --- PRUEBAS PARA addProperty ---
+    @Test
+    public void testAddPropertySuccess() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        assertEquals(9, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testAddPropertyNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(null);
+        });
+    }
+
+    @Test
+    public void testAddPropertyWrongFileTypeThrowsException() {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        assertThrows(WrongFileTypeException.class, () -> {
+            imageFile.addProperty(validProperty);
+        });
+    }
+
+    @Test
+    public void testAddPropertyInvalidFormatThrowsException() {
+        char[] invalidProperty = "INVALID_FORMAT".toCharArray();
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(invalidProperty);
+        });
+    }
+
+    // --- PRUEBAS PARA addImageBytes ---
+    @Test
+    public void testAddImageBytesSuccess() throws Exception {
+        char[] validBytes = new char[]{10, 20, 30, 255};
+        imageFile.addImageBytes(validBytes);
+        assertEquals(4, imageFile.getContent().size());
+    }
+
+    @Test
+    public void testAddImageBytesNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            imageFile.addImageBytes(null);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongFileTypeThrowsException() {
+        char[] validBytes = new char[]{10, 20};
+        assertThrows(WrongFileTypeException.class, () -> {
+            propertyFile.addImageBytes(validBytes);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongEncodingThrowsException() {
+        char[] invalidBytes = new char[]{10, 300}; // 300 es > 255
+        assertThrows(WrongEncodingException.class, () -> {
+            imageFile.addImageBytes(invalidBytes);
+        });
+    }
+
+    // --- PRUEBAS PARA removeContent ---
+    @Test
+    public void testRemoveContentPartial() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(3); // Borra "=UE"
+        assertEquals(6, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testRemoveContentExceedingLength() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(50); // Intenta borrar más caracteres de los existentes
+        assertTrue(propertyFile.getContent().isEmpty());
+    }
+}
+Paso 8: Guardar la conversación de pruebas y hacer Commit (Instrucción 8 del primer documento)
+En la raíz de tu proyecto (2026b-ESPE-parte-c1), crea un archivo llamado conv_prueba.txt (o .pdf / .md).  
+PDF
+
+Copia y pega en él este último tramo del chat (donde te proporcioné la clase de pruebas FileTest.java).  
+PDF
+
+Guarda los cambios ejecutando en tu consola:  
+PDF
+
+DOS
+git add conv_prueba.txt
+git add .
+git commit -m "Añadidas pruebas unitarias JUnit y conversación conv_prueba"
+Pasos finales: Push y Pull Request (Instrucciones 9 y 10 del primer documento)
+Subir los cambios al repositorio forkeado:  
+PDF
+
+DOS
+git push origin main
+Crear el Pull Request en GitHub:  
+PDF
+
+Entra a la página web de tu repositorio en GitHub.
+
+Haz clic en Contribute (o directamente en Pull Request -> New Pull Request).  
+PDF
+
+Asegúrate de que el destino sea el repositorio original (GRISE-UPM/2026b-ESPE-parte-c1).  
+PDF
+
+En el cuadro de texto del comentario, escribe tu Nombre y Apellidos.  
+PDF
+
+Envía el Pull Request.  
+PDF
+
+espera esto esta en el file.java package es.upm.grise.file;
+
+
+
+import java.util.ArrayList;
+
+
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+
+import es.upm.grise.file.exceptions.WrongEncodingException;
+
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+
+
+public class File {
+
+
+
+    private ArrayList<Character> content;
+
+    private FileType type;
+
+    private Location location;
+
+
+
+    /*
+
+     * Method to code/test
+
+     */
+
+    public File(FileType type, Location location) {
+
+       
+
+    }
+
+
+
+    /*
+
+     * Method to code/test
+
+     */
+
+    public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
+
+       
+
+
+
+    }
+
+   
+
+    /*
+
+     * Method to code/test
+
+     */
+
+    public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+
+       
+
+
+
+    }          
+
+   
+
+    /*
+
+     * Method to code/test
+
+     */
+
+    public void removeContent(int numberChars) {
+
+       
+
+
+
+    }
+
+   
+
+    /*
+
+     * getters
+
+     */
+
+   
+
+    public ArrayList<Character> getContent() {
+
+        return content;
+
+    }
+
+
+
+    public FileType getType() {
+
+        return type;
+
+    }
+
+
+
+    public Location getLocation() {
+
+        return location;
+
+    }
+
+   
+
+}
+
+esto en filetype.java package es.upm.grise.file;
+
+
+
+public enum FileType {
+
+
+
+    PROPERTY, IMAGE
+
+   
+
+}
+
+esto en fileutils.java package es.upm.grise.file;
+
+
+
+public class FileUtils {
+
+
+
+    private static long result;
+
+   
+
+    /*
+
+     * Useful for testing
+
+     */
+
+    public static void defineCRC(long result) {
+
+       
+
+        FileUtils.result = result;
+
+       
+
+    }
+
+   
+
+    /*
+
+     * Implementation not needed
+
+     */
+
+    public static long calculateCRC32(byte[] bytes) {
+
+       
+
+        return result;
+
+       
+
+    }
+
+   
+
+}
+
+location. java package es.upm.grise.file;
+
+
+
+import java.nio.file.Path;
+
+
+
+public class Location {
+
+   
+
+    Path location;
+
+   
+
+    public Location(Path location) {
+
+       
+
+        this.location = location;
+
+       
+
+    }
+
+
+
+    public Path getLocation() {
+
+       
+
+        return location;
+
+       
+
+    }
+
+
+
+}
+
+¡Perfecto! Veo que la estructura base del proyecto ya trae los paquetes e imports correctos (es.upm.grise.file y es.upm.grise.file.exceptions).
+
+Solo necesitas rellenar la implementación exacta del archivo File.java utilizando el código que te comparto a continuación para no alterar los paquetes existentes.
+
+Código Completo para File.java
+Sustituye todo el contenido de tu archivo File.java por este:
+
+Java
+package es.upm.grise.file;
+
+import java.util.ArrayList;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class File {
+
+    private ArrayList<Character> content;
+    private FileType type;
+    private Location location;
+
+    /*
+     * Method to code/test
+     */
+    public File(FileType type, Location location) {
+        this.content = new ArrayList<>(); // Content vacío, pero no null
+        this.type = type;
+        this.location = location;
+    }
+
+    /*
+     * Method to code/test
+     */
+    public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
+        // Validación 1: content null
+        if (content == null) {
+            throw new InvalidContentException();
+        }
+
+        // Validación 2: tipo incorrecto (IMAGE)
+        if (this.type == FileType.IMAGE) {
+            throw new WrongFileTypeException();
+        }
+
+        // Validación 3: formato clave=valor
+        String strContent = new String(content);
+        if (!strContent.contains("=") || strContent.indexOf('=') == 0) {
+            throw new InvalidContentException();
+        }
+
+        // Añadir al contenido existente
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }
+
+    /*
+     * Method to code/test
+     */
+    public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+        // Validación 1: content null
+        if (content == null) {
+            throw new InvalidContentException();
+        }
+
+        // Validación 2: tipo incorrecto (PROPERTY)
+        if (this.type == FileType.PROPERTY) {
+            throw new WrongFileTypeException();
+        }
+
+        // Validación 3: rango de caracteres (> 255)
+        for (char c : content) {
+            if (c > 255) {
+                throw new WrongEncodingException();
+            }
+        }
+
+        // Añadir al contenido existente
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }    
+
+    /*
+     * Method to code/test
+     */
+    public void removeContent(int numberChars) {
+        if (numberChars >= content.size()) {
+            content.clear(); // Vacía content si numberChars es mayor al tamaño actual
+        } else {
+            for (int i = 0; i < numberChars; i++) {
+                content.remove(content.size() - 1); // Borra los últimos caracteres
+            }
+        }
+    }
+
+    /*
+     * getters
+     */
+
+    public ArrayList<Character> getContent() {
+        return content;
+    }
+
+    public FileType getType() {
+        return type;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+
+}
+Código para la prueba unitaria: FileTest.java
+Crea o edita el archivo de prueba en src/test/java/es/upm/grise/file/FileTest.java:
+
+Java
+package es.upm.grise.file;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.file.Paths;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class FileTest {
+
+    private File propertyFile;
+    private File imageFile;
+    private Location location;
+
+    @BeforeEach
+    public void setUp() {
+        location = new Location(Paths.get("/test/path"));
+        propertyFile = new File(FileType.PROPERTY, location);
+        imageFile = new File(FileType.IMAGE, location);
+    }
+
+    @Test
+    public void testFileInitialization() {
+        assertNotNull(propertyFile.getContent());
+        assertTrue(propertyFile.getContent().isEmpty());
+        assertEquals(FileType.PROPERTY, propertyFile.getType());
+        assertEquals(location, propertyFile.getLocation());
+    }
+
+    @Test
+    public void testAddPropertySuccess() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        assertEquals(9, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testAddPropertyNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(null);
+        });
+    }
+
+    @Test
+    public void testAddPropertyWrongFileTypeThrowsException() {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        assertThrows(WrongFileTypeException.class, () -> {
+            imageFile.addProperty(validProperty);
+        });
+    }
+
+    @Test
+    public void testAddPropertyInvalidFormatThrowsException() {
+        char[] invalidProperty = "INVALID_FORMAT".toCharArray();
+        assertThrows(InvalidContentException.class, () -> {
+            propertyFile.addProperty(invalidProperty);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesSuccess() throws Exception {
+        char[] validBytes = new char[]{10, 20, 30, 255};
+        imageFile.addImageBytes(validBytes);
+        assertEquals(4, imageFile.getContent().size());
+    }
+
+    @Test
+    public void testAddImageBytesNullContentThrowsException() {
+        assertThrows(InvalidContentException.class, () -> {
+            imageFile.addImageBytes(null);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongFileTypeThrowsException() {
+        char[] validBytes = new char[]{10, 20};
+        assertThrows(WrongFileTypeException.class, () -> {
+            propertyFile.addImageBytes(validBytes);
+        });
+    }
+
+    @Test
+    public void testAddImageBytesWrongEncodingThrowsException() {
+        char[] invalidBytes = new char[]{10, 300};
+        assertThrows(WrongEncodingException.class, () -> {
+            imageFile.addImageBytes(invalidBytes);
+        });
+    }
+
+    @Test
+    public void testRemoveContentPartial() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(3);
+        assertEquals(6, propertyFile.getContent().size());
+    }
+
+    @Test
+    public void testRemoveContentExceedingLength() throws Exception {
+        char[] validProperty = "KEY=VALUE".toCharArray();
+        propertyFile.addProperty(validProperty);
+        propertyFile.removeContent(50);
+        assertTrue(propertyFile.getContent().isEmpty());
+    }
+}
+Recuerda completar los pasos de Git:
+conv_programacion.txt: Guarda la parte de la conversación donde te pasé el código de File.java.  
+PDF
+
+conv_prueba.txt: Guarda este bloque de la conversación donde está la prueba JUnit (FileTest.java).  
+PDF
+
+Haz los commits de cada archivo y sube los cambios con git push origin main.  
+PDF
+
+los demas .java a parte del que me hicste corregir y el test no les muevo nada?
+
+¡Exacto! No tienes que modificar nada más.  
+PDF
+
+Las clases FileType.java, Location.java y FileUtils.java ya vienen listas con la estructura necesaria para que el proyecto funcione.  
+PDF
+
+Resumen de lo que debes tener listo:
+Código editado: File.java (con la implementación que acabamos de hacer).  
+PDF
+
+Pruebas añadidas: FileTest.java (en el directorio src/test/java/es/upm/grise/file/).  
+PDF
+
+Archivos de documentación en la raíz del proyecto:
+
+README.md (con tu nombre y apellidos).  
+PDF
+
+conv_programacion.txt (con el texto de nuestra charla sobre el código).  
+PDF
+
+conv_prueba.txt (con el texto de nuestra charla sobre las pruebas JUnit).  
+PDF
+
+Últimos comandos en tu consola:
+Guarda las conversaciones y realiza el envío final:
+
+DOS
+git add .
+git commit -m "Proyecto completado con implementacion, pruebas y conversaciones"
+git push origin main
