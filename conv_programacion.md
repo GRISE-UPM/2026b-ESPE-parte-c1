@@ -1,10 +1,20 @@
-# Conversación con el LLM para la programación
+# Conversación con Gemini para la programación
 
 ## Usuario
 
-Implementa la clase `File` de acuerdo con la especificación adjunta. El constructor debe inicializar una lista de contenido vacía y conservar el tipo y la ubicación. `addProperty` debe aceptar pares `clave=valor`, `addImageBytes` debe aceptar caracteres de 8 bits y `removeContent` debe eliminar caracteres desde el final. Deben respetarse las excepciones indicadas y no deben modificarse las demás clases.
+Estoy realizando un ejercicio de Ingeniería de Software en Java 17 con Maven. Necesito implementar la clase `File` sin modificar las clases `FileType`, `Location` ni las excepciones existentes.
 
-## LLM
+La clase tiene los atributos `ArrayList<Character> content`, `FileType type` y `Location location`. La especificación exige lo siguiente:
+
+- El constructor debe crear un `content` vacío pero no nulo, y guardar el tipo y la ubicación recibidos.
+- `addProperty(char[] content)` debe añadir al contenido existente un par `clave=valor`. Si el argumento es nulo debe lanzar `InvalidContentException`; si el archivo es `IMAGE`, `WrongFileTypeException`; y si el formato no es un único `=` con clave y valor no vacíos, `InvalidContentException`.
+- `addImageBytes(char[] content)` debe añadir caracteres que representen bytes de una imagen PNG. Si el argumento es nulo debe lanzar `InvalidContentException`; si el archivo es `PROPERTY`, `WrongFileTypeException`; y si algún carácter supera 255, `WrongEncodingException`.
+- Las validaciones deben completarse antes de añadir datos para evitar modificaciones parciales.
+- `removeContent(int numberChars)` debe eliminar caracteres desde el final. Si la cantidad es igual o superior al tamaño, debe vaciar la lista sin lanzar excepciones. Para cero o cantidades negativas no debe realizar cambios.
+
+Proporciona una explicación breve y el código de los métodos necesarios, usando métodos privados auxiliares si ayudan a evitar duplicación.
+
+## Gemini
 
 La implementación puede organizarse de esta manera:
 

@@ -1,10 +1,19 @@
-# Conversación con el LLM para las pruebas
+# Conversación con Gemini para las pruebas
 
 ## Usuario
 
-Confecciona pruebas unitarias con JUnit 5 para la clase `File` implementada según la especificación. Las pruebas deben verificar el constructor, `addProperty`, `addImageBytes` y `removeContent`, incluidas las excepciones y los casos límite. No modifiques el código de producción para facilitar las pruebas.
+Estoy realizando un ejercicio de Ingeniería de Software en Java 17 con Maven. Necesito confeccionar pruebas unitarias con JUnit 5 para una clase `File`, sin modificar el código de producción.
 
-## LLM
+La especificación es la siguiente:
+
+- El constructor debe inicializar un `ArrayList<Character>` vacío pero no nulo y conservar `FileType` y `Location`.
+- `addProperty(char[])` añade pares `clave=valor`, acumula contenido y acepta Unicode. Debe lanzar `InvalidContentException` para nulo o formato inválido y `WrongFileTypeException` cuando el tipo sea `IMAGE`.
+- `addImageBytes(char[])` acumula caracteres entre 0 y 255. Debe lanzar `InvalidContentException` para nulo, `WrongFileTypeException` cuando el tipo sea `PROPERTY` y `WrongEncodingException` si algún carácter supera 255. Una excepción no debe producir cambios parciales.
+- `removeContent(int)` elimina desde el final. Si la cantidad es igual o superior al tamaño debe vaciar la lista sin lanzar excepciones, y cero no debe modificarla.
+
+Propón una suite completa de pruebas JUnit 5 para los caminos correctos, excepciones y casos límite. Usa nombres descriptivos, el patrón preparación-ejecución-verificación y métodos auxiliares para crear archivos de tipo `PROPERTY` e `IMAGE`.
+
+## Gemini
 
 La suite debe dividirse por comportamiento y cubrir tanto los caminos correctos como los errores especificados:
 
