@@ -1,0 +1,1 @@
+Por favor, al finalizar, exporta o copia la conversación completa mantenida con el LLM (es decir, nuestro chat en la interfaz web) y pégala en este archivo para cumplir con el punto 6 de las instrucciones.
