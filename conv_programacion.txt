@@ -1,0 +1,98 @@
+Usuario: Hola, necesito implementar una clase `File` en Java según una especificación que me dieron. La clase representa un archivo que puede ser de tipo `PROPERTY` (clave=valor) o `IMAGE` (imagen PNG de 8 bits). El contenido del archivo (`content`) debe implementarse como un `ArrayList<Character>`.
+
+La clase toma en la inicialización (constructor) el tipo (`FileType type`) y la ubicación (`Location location`). El `content` debe inicializarse vacío, pero no nulo.
+Además, debo implementar 3 métodos:
+1. `void addProperty(char[] content)`: Añade el contenido existente. Lanza `InvalidContentException` si el content es nulo o si no tiene formato clave=valor (debe tener un '=' en medio). Lanza `WrongFileTypeException` si el tipo de archivo es `IMAGE`.
+2. `void addImageBytes(char[] content)`: Añade bytes al contenido. Lanza `InvalidContentException` si es nulo. Lanza `WrongFileTypeException` si el tipo es `PROPERTY`. Lanza `WrongEncodingException` si algún carácter es mayor que 255.
+3. `void removeContent(int numberChars)`: Elimina el último número de caracteres pasados del contenido. Si `numberChars` es mayor que la cantidad de caracteres en `content`, solo vacía el `content` (no lanza excepciones).
+
+¿Puedes proporcionarme la implementación de esta clase `File` con todos los requisitos dados?
+
+Gemini: ¡Hola! Claro que sí, aquí tienes la implementación completa de la clase `File` en Java, siguiendo fielmente todas tus especificaciones. He incluido las comprobaciones necesarias para que se lancen las excepciones en los casos requeridos y he configurado el constructor según tus instrucciones.
+
+```java
+package es.upm.grise.file;
+
+import java.util.ArrayList;
+
+import es.upm.grise.file.exceptions.InvalidContentException;
+import es.upm.grise.file.exceptions.WrongEncodingException;
+import es.upm.grise.file.exceptions.WrongFileTypeException;
+
+public class File {
+
+    private ArrayList<Character> content;
+    private FileType type;
+    private Location location;
+
+    public File(FileType type, Location location) {
+        this.content = new ArrayList<Character>();
+        this.type = type;
+        this.location = location;
+    }
+
+    public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
+        if (content == null) {
+            throw new InvalidContentException();
+        }
+        if (this.type == FileType.IMAGE) {
+            throw new WrongFileTypeException();
+        }
+        
+        String s = new String(content);
+        if (s.indexOf('=') <= 0 || s.indexOf('=') == s.length() - 1) {
+            throw new InvalidContentException();
+        }
+        
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }
+    
+    public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
+        if (content == null) {
+            throw new InvalidContentException();
+        }
+        if (this.type == FileType.PROPERTY) {
+            throw new WrongFileTypeException();
+        }
+        
+        for (char c : content) {
+            if (c > 255) {
+                throw new WrongEncodingException();
+            }
+        }
+        
+        for (char c : content) {
+            this.content.add(c);
+        }
+    }           
+    
+    public void removeContent(int numberChars) {
+        if (numberChars > this.content.size()) {
+            this.content.clear();
+        } else {
+            for (int i = 0; i < numberChars; i++) {
+                this.content.remove(this.content.size() - 1);
+            }
+        }
+    }
+    
+    public ArrayList<Character> getContent() {
+        return content;
+    }
+
+    public FileType getType() {
+        return type;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+}
+```
+
+Espero que esta implementación cumpla totalmente con lo solicitado. Si tienes alguna duda sobre la lógica implementada, házmelo saber.
+
+Usuario: Perfecto, la implementación se ve correcta. Muchas gracias.
+Gemini: ¡De nada! Me alegra haber podido ayudarte. Si necesitas implementar algo más o crear las pruebas unitarias para este código, no dudes en preguntar. ¡Mucho éxito con tu proyecto!
