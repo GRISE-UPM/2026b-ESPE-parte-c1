@@ -16,31 +16,61 @@ public class File {
      * Method to code/test
      */
     public File(FileType type, Location location) {
-    	
+    	this.content = new ArrayList<Character>();
+        this.type = type;
+        this.location = location;
     }
 
     /*
      * Method to code/test
      */
     public void addProperty(char[] content) throws InvalidContentException, WrongFileTypeException {
-    	
-
+    	if (content == null) {
+            throw new InvalidContentException();
+        }
+        if (this.type == FileType.IMAGE) {
+            throw new WrongFileTypeException();
+        }
+        String s = new String(content);
+        if (s.indexOf('=') <= 0 || s.indexOf('=') == s.length() - 1) {
+            throw new InvalidContentException();
+        }
+        for (char c : content) {
+            this.content.add(c);
+        }
     }
     
     /*
      * Method to code/test
      */
     public void addImageBytes(char[] content) throws InvalidContentException, WrongFileTypeException, WrongEncodingException {
-    	
-
+    	if (content == null) {
+            throw new InvalidContentException();
+        }
+        if (this.type == FileType.PROPERTY) {
+            throw new WrongFileTypeException();
+        }
+        for (char c : content) {
+            if (c > 255) {
+                throw new WrongEncodingException();
+            }
+        }
+        for (char c : content) {
+            this.content.add(c);
+        }
     }			
     
     /*
      * Method to code/test
      */
     public void removeContent(int numberChars) {
-    	
-
+    	if (numberChars > this.content.size()) {
+            this.content.clear();
+        } else {
+            for (int i = 0; i < numberChars; i++) {
+                this.content.remove(this.content.size() - 1);
+            }
+        }
     }
     
     /*
